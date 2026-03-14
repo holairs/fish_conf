@@ -1,0 +1,52 @@
+# Saludo vacío
+set -g fish_greeting ""
+
+# Prompt personalizado
+#------------------------
+#------------------------
+#------------------------
+function fish_prompt
+    # Primera línea: Ruta actual y rama Git si aplica
+    set_color green
+    echo -n (pwd | sed "s|$HOME|~|")  # Muestra la ruta actual con $HOME como ~
+
+    # Verificar si estás en un repositorio Git
+    if git rev-parse --is-inside-work-tree >/dev/null 2>&1
+        set_color yellow
+        set branch (git symbolic-ref --short HEAD 2>/dev/null || git describe --tags --exact-match 2>/dev/null)
+        echo -n " ("$branch")"  # Mostrar la rama actual
+    end
+
+    # Segunda línea: Indicador del prompt
+    echo ""  # Salto de línea
+    set_color magenta
+    echo -n ">> "  # Símbolo del prompt (puedes cambiarlo por algo que te guste)
+    set_color normal
+end
+#------------------------
+#------------------------
+#------------------------
+
+
+# Editor predeterminado
+set -gx EDITOR nvim
+
+# PATH para fzf, Homebrew y bun (sin -Ux para asegurar carga correcta en cada sesión)
+set -g PATH $HOME/.fzf/bin /opt/homebrew/bin $HOME/.bun/bin $PATH
+
+# Aliases
+alias ls="eza --color=always --long --git --no-filesize --icons=always --no-time --no-user"
+alias .df="cd ~/.config"
+alias learn="cd ~/Learning/"
+alias wez="vim ~/.config/wezterm/wezterm.lua"
+alias v="cd ~/.config/nvim && nvim"
+alias vim="nvim"
+alias gs="git status -s"
+alias gp="git pull"
+alias gf="git fetch"
+alias lg="lazygit"
+alias tt="ls --tree"
+alias nn="cd ~/Notes"
+
+# Run cargo run command
+alias run="cargo run"
